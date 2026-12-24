@@ -7,6 +7,12 @@ import {
   SHOT_DURATIONS,
 } from './demos/induction-head/InductionHeadDemo';
 import {
+  REAL_ANTHROPIC_TOTAL_FRAMES,
+  RealAnthropicHeaderShot,
+  RealAnthropicHighlightShot,
+  RealAnthropicPaperSequence,
+} from './demos/induction-head/RealAnthropicPaper';
+import {
   Shot01PaperReveal,
   Shot02FigureFocus,
   Shot03SocialPost,
@@ -25,6 +31,35 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO_CONFIG.width}
         height={VIDEO_CONFIG.height}
       />
+
+      <Folder name="Real-Anthropic-Paper">
+        <Composition
+          id="RealAnthropic-Sequence"
+          component={RealAnthropicPaperSequence}
+          durationInFrames={REAL_ANTHROPIC_TOTAL_FRAMES}
+          fps={VIDEO_CONFIG.fps}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+        />
+        <Composition
+          id="RealAnthropic-Header"
+          component={RealAnthropicHeaderShot}
+          durationInFrames={90}
+          fps={VIDEO_CONFIG.fps}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+          defaultProps={{ showGrid: false }}
+        />
+        <Composition
+          id="RealAnthropic-Highlight"
+          component={RealAnthropicHighlightShot}
+          durationInFrames={160}
+          fps={VIDEO_CONFIG.fps}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+          defaultProps={{ showGrid: false }}
+        />
+      </Folder>
 
       <Folder name="InductionHead-Shots">
         <Composition

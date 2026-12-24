@@ -70,4 +70,8 @@ pnpm render:shot Shot02-FigureFocus out/shot02-figure-focus.mp4
 pnpm render:shot Shot03-SocialPost out/shot03-social-post.mp4
 pnpm render:shot Shot04-TokenAttention out/shot04-token-attention.mp4
 pnpm render:shot Shot05-FlowDiagram out/shot05-flow-diagram.mp4
+
+# 导出真实 Anthropic 博客论文选字高亮示例（transformer-circuits.pub 原文截图）
+pnpm render:shot RealAnthropic-Sequence out/real-anthropic-sequence.mp4
+pnpm render:shot RealAnthropic-Highlight out/real-anthropic-highlight.mp4
 ```
