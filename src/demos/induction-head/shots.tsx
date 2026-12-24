@@ -25,7 +25,7 @@ export const Shot01PaperReveal: React.FC<{ showGrid?: boolean }> = ({ showGrid =
   return (
     <PaperReveal
       title="In-context Learning and Induction Heads"
-      citation="Olsson et al., 2022 · Anthropic Transformer Circuits"
+      citation="Olsson et al., 2022"
       aspectRatio={8.5 / 11}
       startFrame={0}
       durationFrames={22}
@@ -37,7 +37,7 @@ export const Shot01PaperReveal: React.FC<{ showGrid?: boolean }> = ({ showGrid =
             startFrame={26}
             durationFrames={34}
             color={COLORS.highlightYellow}
-            opacity={0.55}
+            opacity={0.5}
             variant="marker"
           />
           <GlowBorder
@@ -45,8 +45,8 @@ export const Shot01PaperReveal: React.FC<{ showGrid?: boolean }> = ({ showGrid =
             color={COLORS.accentBlue}
             startFrame={62}
             fadeInFrames={14}
-            borderRadius={8}
-            strokeWidth={3.5}
+            borderRadius={6}
+            strokeWidth={2}
           />
         </>
       }
@@ -74,8 +74,7 @@ export const Shot02FigureFocus: React.FC<{ showFigureGrid?: boolean }> = ({
       focusStartFrame={12}
       focusDurationFrames={26}
       dimOpacity={0.82}
-      glowColor={COLORS.accentBlue}
-      caption="Figure 1 · Induction heads emerge at the exact in-context learning phase change"
+      caption="Figure 1: Induction heads emerge at the exact in-context learning phase change."
       showFigureGrid={showFigureGrid}
       figureOverlay={
         <>
@@ -84,8 +83,8 @@ export const Shot02FigureFocus: React.FC<{ showFigureGrid?: boolean }> = ({
             startFrame={44}
             durationFrames={22}
             color={COLORS.accentRose}
-            strokeWidth={3.8}
-            label="Phase Change"
+            strokeWidth={3.4}
+            label="Phase change"
             labelPosition="right"
           />
           <TextHighlight
@@ -94,7 +93,7 @@ export const Shot02FigureFocus: React.FC<{ showFigureGrid?: boolean }> = ({
             durationFrames={24}
             color={COLORS.highlightAmber}
             variant="underline"
-            underlineThickness={6}
+            underlineThickness={5}
           />
         </>
       }
@@ -103,9 +102,9 @@ export const Shot02FigureFocus: React.FC<{ showFigureGrid?: boolean }> = ({
 };
 
 /**
- * Shot 03 — SocialPost + inline TextHighlight + GlowBorder
- * Highlights a social media post summarizing the finding, keeping author info,
- * clean copy highlights, and a subtle travelling border.
+ * Shot 03 — SocialPost + inline TextHighlight
+ * Highlights a social media post summarizing the finding, keeping author info
+ * and clean copy highlights.
  */
 export const Shot03SocialPost: React.FC = () => {
   return (
@@ -113,12 +112,9 @@ export const Shot03SocialPost: React.FC = () => {
       authorName="Anthropic Interpretability"
       handle="@AnthropicAI"
       timestamp="Mar 8, 2022"
-      platform="X"
       avatarColor={COLORS.accentBlue}
       startFrame={0}
       durationFrames={20}
-      glowColor={COLORS.accentBlue}
-      glowStartFrame={18}
       stats={{ replies: '412', reposts: '2.8K', likes: '11.4K' }}
       content={
         <>
@@ -126,7 +122,7 @@ export const Shot03SocialPost: React.FC = () => {
           <TextHighlight
             startFrame={24}
             durationFrames={22}
-            color="rgba(253, 224, 71, 0.34)"
+            color="rgba(232, 210, 124, 0.28)"
             opacity={1}
           >
             induction heads suddenly form
@@ -139,7 +135,7 @@ export const Shot03SocialPost: React.FC = () => {
             durationFrames={20}
             color={COLORS.accentBlue}
             variant="underline"
-            underlineThickness={4}
+            underlineThickness={3}
           >
             [A][B] … [A] → [B]
           </TextHighlight>
@@ -160,17 +156,17 @@ export const Shot04TokenAttention: React.FC = () => {
   const titleProgress = progressBetween(frame, 0, 16, EDITORIAL_EASE);
 
   const tokens = [
-    { id: 't0', text: 'Harry', sublabel: '[A] prev', role: 'repeat' as const },
-    { id: 't1', text: 'Potter', sublabel: '[B] target', role: 'target' as const },
-    { id: 't2', text: 'was', sublabel: 'context', role: 'normal' as const },
-    { id: 't3', text: '···', role: 'ellipsis' as const },
-    { id: 't4', text: 'Harry', sublabel: '[A] query', role: 'query' as const },
+    { id: 't0', text: 'Harry', sublabel: '[A]', role: 'repeat' as const },
+    { id: 't1', text: 'Potter', sublabel: '[B]', role: 'target' as const },
+    { id: 't2', text: 'was', role: 'normal' as const },
+    { id: 't3', text: '…', role: 'ellipsis' as const },
+    { id: 't4', text: 'Harry', sublabel: '[A]', role: 'query' as const },
     {
       id: 't5',
       text: 'Potter',
-      sublabel: '[B] predicted',
+      sublabel: '[B]',
       role: 'predicted' as const,
-      score: 'p = 0.94',
+      score: '0.94',
     },
   ];
 
@@ -184,6 +180,8 @@ export const Shot04TokenAttention: React.FC = () => {
     count: tokens.length,
   };
   const slots = computeTokenSlots(layout);
+  const rowLeft = slots[0].x;
+  const rowWidth = slots[slots.length - 1].x + layout.tokenWidth - rowLeft;
 
   return (
     <div
@@ -194,35 +192,22 @@ export const Shot04TokenAttention: React.FC = () => {
         position: 'relative',
       }}
     >
-      {/* Minimal top header */}
+      {/* Top heading aligned to the token row's left/right edges */}
       <div
         style={{
           position: 'absolute',
-          top: 76,
-          left: 0,
-          right: 0,
-          textAlign: 'center',
+          top: 92,
+          left: rowLeft,
+          width: rowWidth,
           opacity: titleProgress,
-          transform: `translateY(${interpolate(titleProgress, [0, 1], [12, 0])}px)`,
+          transform: `translateY(${interpolate(titleProgress, [0, 1], [10, 0])}px)`,
         }}
       >
         <div
           style={{
-            fontFamily: FONTS.mono,
-            fontSize: 17,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: COLORS.accentBlue,
-            marginBottom: 10,
-          }}
-        >
-          Induction Head Attention Pattern
-        </div>
-        <div
-          style={{
             fontFamily: FONTS.sans,
-            fontSize: 40,
-            fontWeight: 700,
+            fontSize: 38,
+            fontWeight: 600,
             color: COLORS.textPrimary,
             letterSpacing: '-0.02em',
           }}
@@ -252,33 +237,33 @@ export const Shot04TokenAttention: React.FC = () => {
           color={COLORS.highlightAmber}
           startFrame={52}
           durationFrames={22}
-          label="L1 Previous-Token Head: tags [B] as 'follows [A]'"
+          label="Layer 1: tags [B] as following [A]"
         />
 
         {/* Layer 2: Induction head from second [A] directly to first [B] overhead */}
         <AttentionArrow
-          from={{ x: slots[4].centerX, y: slots[4].topY - 10 }}
-          to={{ x: slots[1].centerX, y: slots[1].topY - 10 }}
+          from={{ x: slots[4].centerX, y: slots[4].topY - 12 }}
+          to={{ x: slots[1].centerX, y: slots[1].topY - 12 }}
           curveDirection="up"
-          arcHeight={215}
+          arcHeight={210}
           weight={0.96}
           color={COLORS.accentBlue}
           startFrame={78}
           durationFrames={28}
-          label="L2 Induction Head · attn 0.94 → copy 'Potter'"
+          label="Layer 2 induction head (0.94)"
         />
 
-        {/* Copy arrow from target [B] to predicted output slot */}
+        {/* Copy arrow from query position to predicted output slot */}
         <AttentionArrow
-          from={{ x: slots[4].centerX + 46, y: slots[4].topY - 10 }}
-          to={{ x: slots[5].centerX, y: slots[5].topY - 10 }}
+          from={{ x: slots[4].centerX + 46, y: slots[4].topY - 12 }}
+          to={{ x: slots[5].centerX, y: slots[5].topY - 12 }}
           curveDirection="up"
-          arcHeight={90}
+          arcHeight={86}
           weight={0.85}
           color={COLORS.accentEmerald}
           startFrame={106}
           durationFrames={18}
-          label="Boost logit"
+          label="Copy [B]"
         />
       </TokenSequence>
     </div>
@@ -294,46 +279,42 @@ export const Shot05FlowDiagram: React.FC = () => {
   return (
     <FlowDiagram
       heading="Two-Layer Induction Circuit"
-      caption="Two simple attention heads compose through the residual stream to perform general prefix matching."
+      caption="Two attention heads compose through the residual stream to perform prefix matching."
       direction="horizontal"
       startFrame={6}
       stepDelayFrames={20}
       nodeWidth={330}
-      nodeHeight={200}
+      nodeHeight={180}
       gap={96}
       nodes={[
         {
           id: 'input',
-          badge: 'Input Sequence',
           title: '[A] [B] … [A]',
-          subtitle: 'Current query token repeats an earlier prefix in context.',
-          accentColor: COLORS.highlightAmber,
+          subtitle: 'Current token repeats an earlier prefix in context.',
+          accentColor: COLORS.textSecondary,
         },
         {
           id: 'layer1',
-          badge: 'Layer 1',
           title: 'Previous-Token Head',
-          subtitle: 'Writes key info from [A] into the residual stream at [B].',
+          subtitle: 'Layer 1 writes key info from [A] into [B].',
           accentColor: COLORS.accentBlue,
         },
         {
           id: 'layer2',
-          badge: 'Layer 2 · K-Comp',
           title: 'Induction Head',
-          subtitle: 'Query at second [A] matches shifted key at [B] and attends to it.',
-          accentColor: COLORS.accentIndigo,
+          subtitle: 'Layer 2 matches the second [A] to the shifted key at [B].',
+          accentColor: COLORS.accentBlue,
         },
         {
           id: 'output',
-          badge: 'Prediction',
           title: 'Copy → Logit([B])',
-          subtitle: 'OV circuit copies [B] directly into next-token logits.',
+          subtitle: 'OV circuit boosts [B] in the next-token logits.',
           accentColor: COLORS.accentEmerald,
         },
       ]}
       edges={[
-        { from: 'input', to: 'layer1', label: 'embed', color: COLORS.highlightAmber },
-        { from: 'layer1', to: 'layer2', label: 'K-comp', color: COLORS.accentBlue },
+        { from: 'input', to: 'layer1', label: 'embed', color: COLORS.textSecondary },
+        { from: 'layer1', to: 'layer2', label: 'K-composition', color: COLORS.accentBlue },
         { from: 'layer2', to: 'output', label: 'OV copy', color: COLORS.accentEmerald },
       ]}
     />

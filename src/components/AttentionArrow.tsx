@@ -53,7 +53,6 @@ export const AttentionArrow: React.FC<AttentionArrowProps> = ({
   stageHeight = 1080,
 }) => {
   const frame = useCurrentFrame();
-  const uniqueId = React.useId().replace(/:/g, '');
   const progress = progressBetween(frame, startFrame, durationFrames, EDITORIAL_EASE);
   const labelProgress = progressBetween(
     frame,
@@ -91,9 +90,9 @@ export const AttentionArrow: React.FC<AttentionArrowProps> = ({
   const apexY = 0.25 * from.y + 0.5 * actualControlY + 0.25 * to.y;
 
   const clampedWeight = Math.min(1, Math.max(0.15, weight));
-  const strokeWidth = interpolate(clampedWeight, [0.15, 1], [2.5, 6.5]);
-  const strokeOpacity = interpolate(clampedWeight, [0.15, 1], [0.42, 1]);
-  const headSize = strokeWidth * 2.4 + 6;
+  const strokeWidth = interpolate(clampedWeight, [0.15, 1], [2, 4.5]);
+  const strokeOpacity = interpolate(clampedWeight, [0.15, 1], [0.45, 0.95]);
+  const headSize = strokeWidth * 2.4 + 5;
 
   return (
     <div
@@ -109,25 +108,6 @@ export const AttentionArrow: React.FC<AttentionArrowProps> = ({
         viewBox={`0 0 ${stageWidth} ${stageHeight}`}
         style={{ overflow: 'visible', display: 'block' }}
       >
-        <defs>
-          <filter id={`attn-glow-${uniqueId}`} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="4.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        {/* Source origin dot */}
-        <circle
-          cx={from.x}
-          cy={from.y}
-          r={Math.max(4, strokeWidth * 0.9)}
-          fill={color}
-          opacity={strokeOpacity * Math.min(1, progress * 3)}
-        />
-
         {/* Animated arc */}
         <path
           d={pathD}
@@ -139,7 +119,6 @@ export const AttentionArrow: React.FC<AttentionArrowProps> = ({
           strokeDasharray={dashed ? '10 9' : '100'}
           pathLength={dashed ? undefined : 100}
           strokeDashoffset={dashed ? undefined : 100 * (1 - progress)}
-          filter={`url(#attn-glow-${uniqueId})`}
           style={
             dashed
               ? {
@@ -166,19 +145,17 @@ export const AttentionArrow: React.FC<AttentionArrowProps> = ({
           style={{
             position: 'absolute',
             left: apexX,
-            top: apexY + (curveDirection === 'up' ? -24 : 24),
+            top: apexY + (curveDirection === 'up' ? -24 : 26),
             transform: 'translate(-50%, -50%)',
             opacity: labelProgress,
-            fontFamily: FONTS.mono,
+            fontFamily: FONTS.sans,
             fontSize: 18,
-            fontWeight: 600,
+            fontWeight: 500,
             color: COLORS.textPrimary,
-            backgroundColor: 'rgba(11, 13, 18, 0.94)',
-            border: `1.5px solid ${color}`,
-            padding: '6px 14px',
-            borderRadius: 999,
+            backgroundColor: COLORS.canvas,
+            padding: '2px 10px',
             whiteSpace: 'nowrap',
-            boxShadow: `0 6px 24px rgba(0, 0, 0, 0.65)`,
+            fontVariantNumeric: 'tabular-nums',
           }}
         >
           {label}

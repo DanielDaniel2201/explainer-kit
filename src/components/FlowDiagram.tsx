@@ -1,7 +1,7 @@
 import React from 'react';
 import { interpolate, useCurrentFrame } from 'remotion';
 import { EDITORIAL_EASE, progressBetween } from '../lib/motion';
-import { COLORS, FONTS, SHADOWS } from '../theme';
+import { COLORS, FONTS } from '../theme';
 
 export interface FlowNode {
   id: string;
@@ -108,7 +108,7 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 44,
+        gap: 52,
         padding: '48px 64px',
         boxSizing: 'border-box',
       }}
@@ -116,13 +116,15 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
       {heading && (
         <div
           style={{
+            width: diagramWidth,
+            maxWidth: '100%',
             fontFamily: FONTS.sans,
             fontSize: 36,
-            fontWeight: 700,
+            fontWeight: 600,
             color: COLORS.textPrimary,
             letterSpacing: '-0.02em',
             opacity: headingProgress,
-            transform: `translateY(${interpolate(headingProgress, [0, 1], [12, 0])}px)`,
+            transform: `translateY(${interpolate(headingProgress, [0, 1], [10, 0])}px)`,
           }}
         >
           {heading}
@@ -162,10 +164,10 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
             }
 
             const color = edge.color ?? COLORS.accentBlue;
-            const x1 = isHorizontal ? fromPos.x + nodeWidth + 8 : fromPos.x + nodeWidth / 2;
-            const y1 = isHorizontal ? fromPos.y + nodeHeight / 2 : fromPos.y + nodeHeight + 8;
-            const x2 = isHorizontal ? toPos.x - 10 : toPos.x + nodeWidth / 2;
-            const y2 = isHorizontal ? toPos.y + nodeHeight / 2 : toPos.y - 10;
+            const x1 = isHorizontal ? fromPos.x + nodeWidth + 12 : fromPos.x + nodeWidth / 2;
+            const y1 = isHorizontal ? fromPos.y + 42 : fromPos.y + nodeHeight + 12;
+            const x2 = isHorizontal ? toPos.x - 14 : toPos.x + nodeWidth / 2;
+            const y2 = isHorizontal ? toPos.y + 42 : toPos.y - 14;
 
             const curX = interpolate(progress, [0, 1], [x1, x2]);
             const curY = interpolate(progress, [0, 1], [y1, y2]);
@@ -179,21 +181,21 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
                   x2={curX}
                   y2={curY}
                   stroke={color}
-                  strokeWidth={3.5}
+                  strokeWidth={2}
                   strokeLinecap="round"
                 />
                 <g
                   transform={`translate(${curX}, ${curY}) rotate(${angleDeg})`}
                   opacity={Math.min(1, progress * 3)}
                 >
-                  <polygon points="0,0 -14,-7 -10,0 -14,7" fill={color} />
+                  <polygon points="0,0 -11,-5 -8,0 -11,5" fill={color} />
                 </g>
               </g>
             );
           })}
         </svg>
 
-        {/* Optional edge labels */}
+        {/* Optional edge labels (unboxed, clean sans) */}
         {resolvedEdges.map((edge, idx) => {
           if (!edge.label) {
             return null;
@@ -214,7 +216,7 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
             ? (fromPos.x + nodeWidth + toPos.x) / 2
             : fromPos.x + nodeWidth / 2 + 16;
           const midY = isHorizontal
-            ? fromPos.y + nodeHeight / 2 - 28
+            ? fromPos.y + 20
             : (fromPos.y + nodeHeight + toPos.y) / 2;
 
           return (
@@ -226,14 +228,10 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
                 top: midY,
                 transform: isHorizontal ? 'translate(-50%, -50%)' : 'translate(0, -50%)',
                 opacity: progress,
-                fontFamily: FONTS.mono,
-                fontSize: 14,
-                fontWeight: 600,
-                color: edge.color ?? COLORS.textSecondary,
-                backgroundColor: '#0B0D12',
-                border: `1px solid ${COLORS.border}`,
-                padding: '3px 9px',
-                borderRadius: 6,
+                fontFamily: FONTS.sans,
+                fontSize: 15,
+                fontWeight: 500,
+                color: COLORS.textSecondary,
                 whiteSpace: 'nowrap',
               }}
             >
@@ -242,7 +240,7 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
           );
         })}
 
-        {/* Stage nodes */}
+        {/* Stage columns (flat typographic blocks anchored by a single top accent line, no card stacking) */}
         {nodePositions.map(({ node, x, y, revealAt }) => {
           const progress = progressBetween(frame, revealAt, 16, EDITORIAL_EASE);
           const accent = node.accentColor ?? COLORS.accentBlue;
@@ -255,41 +253,25 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
                 left: x,
                 top: y,
                 width: nodeWidth,
-                height: nodeHeight,
-                borderRadius: 18,
-                backgroundColor: COLORS.surfaceElevated,
-                border: `1.5px solid ${accent}88`,
-                boxShadow: `${SHADOWS.card}, inset 0 1px 0 rgba(255,255,255,0.06)`,
-                padding: '22px 24px',
+                minHeight: nodeHeight,
+                borderTop: `2px solid ${accent}`,
+                paddingTop: 22,
                 boxSizing: 'border-box',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'center',
-                gap: 10,
+                justifyContent: 'flex-start',
+                gap: 12,
                 opacity: progress,
-                transform: `translateY(${interpolate(progress, [0, 1], [18, 0])}px) scale(${interpolate(progress, [0, 1], [0.96, 1])})`,
+                transform: `translateY(${interpolate(progress, [0, 1], [14, 0])}px)`,
               }}
             >
-              {node.badge && (
-                <div
-                  style={{
-                    fontFamily: FONTS.mono,
-                    fontSize: 13,
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: accent,
-                  }}
-                >
-                  {node.badge}
-                </div>
-              )}
               <div
                 style={{
                   fontFamily: FONTS.sans,
-                  fontSize: 24,
-                  fontWeight: 700,
+                  fontSize: 25,
+                  fontWeight: 600,
                   color: COLORS.textPrimary,
+                  letterSpacing: '-0.015em',
                   lineHeight: 1.25,
                 }}
               >
@@ -299,9 +281,9 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
                 <div
                   style={{
                     fontFamily: FONTS.sans,
-                    fontSize: 17,
+                    fontSize: 18,
                     color: COLORS.textSecondary,
-                    lineHeight: 1.4,
+                    lineHeight: 1.5,
                   }}
                 >
                   {node.subtitle}
@@ -315,9 +297,12 @@ export const FlowDiagram: React.FC<FlowDiagramProps> = ({
       {caption && (
         <div
           style={{
+            width: diagramWidth,
+            maxWidth: '100%',
             fontFamily: FONTS.sans,
-            fontSize: 22,
+            fontSize: 21,
             color: COLORS.textSecondary,
+            lineHeight: 1.45,
             opacity: progressBetween(
               frame,
               startFrame + Math.max(0, nodes.length - 1) * stepDelayFrames + 8,

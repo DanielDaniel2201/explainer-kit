@@ -37,13 +37,13 @@ export const GlowBorder: React.FC<GlowBorderProps> = ({
   children,
   rect,
   color = COLORS.accentBlue,
-  secondaryColor = '#E0F2FE',
-  strokeWidth = 3,
-  borderRadius = 14,
+  secondaryColor = COLORS.textPrimary,
+  strokeWidth = 2,
+  borderRadius = 8,
   startFrame = 0,
   fadeInFrames = TIMING.quickFrames,
-  loopSeconds = 2.6,
-  beamRatio = 0.28,
+  loopSeconds = 3.2,
+  beamRatio = 0.24,
   style,
 }) => {
   const frame = useCurrentFrame();
@@ -51,10 +51,9 @@ export const GlowBorder: React.FC<GlowBorderProps> = ({
 
   const visibility = progressBetween(frame, startFrame, fadeInFrames, EDITORIAL_EASE);
   const loopFrames = Math.max(1, loopSeconds * fps);
-  const cycle = ((Math.max(0, frame - startFrame) % loopFrames) / loopFrames);
+  const cycle = (Math.max(0, frame - startFrame) % loopFrames) / loopFrames;
 
-  // Use normalized pathLength=100 so the beam length is always resolution-independent.
-  const beamLen = Math.min(0.65, Math.max(0.08, beamRatio)) * 100;
+  const beamLen = Math.min(0.5, Math.max(0.1, beamRatio)) * 100;
   const dashOffset = -cycle * 100;
   const uniqueId = React.useId().replace(/:/g, '');
 
@@ -71,21 +70,14 @@ export const GlowBorder: React.FC<GlowBorderProps> = ({
       }}
     >
       <defs>
-        <filter id={`glow-${uniqueId}`} x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
         <linearGradient id={`grad-${uniqueId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor={secondaryColor} />
-          <stop offset="55%" stopColor={color} />
-          <stop offset="100%" stopColor={secondaryColor} />
+          <stop offset="0%" stopColor={color} stopOpacity={0.35} />
+          <stop offset="50%" stopColor={secondaryColor} stopOpacity={0.9} />
+          <stop offset="100%" stopColor={color} stopOpacity={0.35} />
         </linearGradient>
       </defs>
 
-      {/* Subtle resting rim */}
+      {/* Subtle resting hairline */}
       <rect
         x={strokeWidth}
         y={strokeWidth}
@@ -96,10 +88,10 @@ export const GlowBorder: React.FC<GlowBorderProps> = ({
         fill="none"
         stroke={color}
         strokeOpacity={0.28}
-        strokeWidth={Math.max(1.5, strokeWidth * 0.65)}
+        strokeWidth={Math.max(1, strokeWidth * 0.6)}
       />
 
-      {/* Travelling luminous streak */}
+      {/* Single restrained perimeter trace */}
       <rect
         x={strokeWidth}
         y={strokeWidth}
@@ -114,26 +106,6 @@ export const GlowBorder: React.FC<GlowBorderProps> = ({
         pathLength={100}
         strokeDasharray={`${beamLen} ${100 - beamLen}`}
         strokeDashoffset={dashOffset}
-        filter={`url(#glow-${uniqueId})`}
-      />
-
-      {/* Second subtle opposite streak for balanced flow */}
-      <rect
-        x={strokeWidth}
-        y={strokeWidth}
-        width={`calc(100% - ${strokeWidth * 2}px)`}
-        height={`calc(100% - ${strokeWidth * 2}px)`}
-        rx={borderRadius}
-        ry={borderRadius}
-        fill="none"
-        stroke={color}
-        strokeOpacity={0.55}
-        strokeWidth={strokeWidth * 0.8}
-        strokeLinecap="round"
-        pathLength={100}
-        strokeDasharray={`${beamLen * 0.55} ${100 - beamLen * 0.55}`}
-        strokeDashoffset={dashOffset - 50}
-        filter={`url(#glow-${uniqueId})`}
       />
     </svg>
   );

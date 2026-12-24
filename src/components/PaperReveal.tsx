@@ -14,7 +14,7 @@ export interface PaperRevealProps {
   overlay?: React.ReactNode;
   /** Paper title displayed in the minimal top metadata header */
   title?: string;
-  /** Short source/citation text, e.g. "Olsson et al., 2022 · Transformer Circuits" */
+  /** Short source/citation text, e.g. "Olsson et al., 2022" */
   citation?: string;
   /** Aspect ratio (width / height) of the paper page. Defaults to 8.5 / 11 (US Letter). */
   aspectRatio?: number;
@@ -87,35 +87,22 @@ export const PaperReveal: React.FC<PaperRevealProps> = ({
       {hasHeader && (
         <div
           style={{
-            width: Math.max(pageSize.width, 760),
+            width: pageSize.width,
             maxWidth: '100%',
             display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            textAlign: 'center',
-            gap: 6,
+            flexDirection: 'row',
+            alignItems: 'baseline',
+            justifyContent: 'space-between',
+            gap: 24,
             opacity: metaProgress,
-            transform: `translateY(${interpolate(metaProgress, [0, 1], [10, 0])}px)`,
+            transform: `translateY(${interpolate(metaProgress, [0, 1], [8, 0])}px)`,
           }}
         >
-          {citation && (
-            <div
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 16,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                color: COLORS.accentBlue,
-              }}
-            >
-              {citation}
-            </div>
-          )}
           {title && (
             <div
               style={{
                 fontFamily: FONTS.sans,
-                fontSize: 28,
+                fontSize: 26,
                 fontWeight: 600,
                 color: COLORS.textPrimary,
                 letterSpacing: '-0.015em',
@@ -123,6 +110,20 @@ export const PaperReveal: React.FC<PaperRevealProps> = ({
               }}
             >
               {title}
+            </div>
+          )}
+          {citation && (
+            <div
+              style={{
+                fontFamily: FONTS.sans,
+                fontSize: 18,
+                fontWeight: 400,
+                color: COLORS.textSecondary,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              {citation}
             </div>
           )}
         </div>

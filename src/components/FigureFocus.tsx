@@ -265,24 +265,21 @@ export const FigureFocus: React.FC<FigureFocusProps> = ({
         )}
       </div>
 
-      {/* Optional bottom caption */}
+      {/* Optional bottom caption aligned to figure edge */}
       {caption && focusProgress > 0.02 && (
         <div
           style={{
             position: 'absolute',
-            left: '50%',
-            top: curY + curH + 22,
-            transform: `translateX(-50%) translateY(${interpolate(captionOpacity, [0, 1], [8, 0])}px)`,
+            left: curX,
+            top: curY + curH + 20,
+            width: curW,
+            transform: `translateY(${interpolate(captionOpacity, [0, 1], [6, 0])}px)`,
             opacity: captionOpacity,
             fontFamily: FONTS.sans,
             fontSize: 22,
             fontWeight: 500,
+            lineHeight: 1.4,
             color: COLORS.textSecondary,
-            backgroundColor: 'rgba(11, 13, 18, 0.85)',
-            border: `1px solid ${COLORS.border}`,
-            padding: '8px 20px',
-            borderRadius: 999,
-            whiteSpace: 'nowrap',
           }}
         >
           {caption}

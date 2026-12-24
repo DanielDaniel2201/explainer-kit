@@ -71,8 +71,8 @@ export const MockInductionPaperPage: React.FC = () => {
           marginBottom: 14,
         }}
       >
-        <span>TRANSFORMER CIRCUITS THREAD</span>
-        <span>MARCH 2022 · ARXIV:2209.11895</span>
+        <span>Transformer Circuits Thread</span>
+        <span>March 2022, arXiv:2209.11895</span>
       </div>
 
       {/* Paper Title & Authors */}

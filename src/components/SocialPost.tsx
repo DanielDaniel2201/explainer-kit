@@ -1,7 +1,7 @@
 import React from 'react';
 import { Img, interpolate, useCurrentFrame } from 'remotion';
 import { EDITORIAL_EASE, progressBetween } from '../lib/motion';
-import { COLORS, FONTS, SHADOWS, TIMING } from '../theme';
+import { COLORS, FONTS, TIMING } from '../theme';
 import { GlowBorder } from './GlowBorder';
 
 export interface SocialPostProps {
@@ -69,10 +69,10 @@ export const SocialPost: React.FC<SocialPostProps> = ({
   const progress = progressBetween(frame, startFrame, durationFrames, EDITORIAL_EASE);
 
   const isDark = theme === 'dark';
-  const cardBg = isDark ? '#0E1117' : '#FFFFFF';
-  const cardText = isDark ? '#F8FAFC' : '#0F172A';
-  const cardMuted = isDark ? '#8B949E' : '#64748B';
-  const cardBorder = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.14)';
+  const cardBg = isDark ? COLORS.surface : '#FFFFFF';
+  const cardText = isDark ? COLORS.textPrimary : '#0F172A';
+  const cardMuted = isDark ? COLORS.textSecondary : '#64748B';
+  const cardBorder = isDark ? COLORS.border : 'rgba(15, 23, 42, 0.14)';
 
   const initials = authorName
     .split(/\s+/)
@@ -88,23 +88,30 @@ export const SocialPost: React.FC<SocialPostProps> = ({
         maxWidth: '100%',
         backgroundColor: cardBg,
         color: cardText,
-        borderRadius: 20,
+        borderRadius: 12,
         border: `1px solid ${cardBorder}`,
-        padding: '32px 36px',
+        padding: '36px 40px',
         boxSizing: 'border-box',
-        boxShadow: SHADOWS.card,
         fontFamily: FONTS.sans,
       }}
     >
-      {/* Header: Avatar + Author + Platform */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
+      {/* Header: Avatar + Author + Timestamp */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 16,
+          marginBottom: 28,
+        }}
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           {avatarSrc ? (
             <Img
               src={avatarSrc}
               style={{
-                width: 56,
-                height: 56,
+                width: 52,
+                height: 52,
                 borderRadius: '50%',
                 objectFit: 'cover',
               }}
@@ -112,16 +119,16 @@ export const SocialPost: React.FC<SocialPostProps> = ({
           ) : (
             <div
               style={{
-                width: 56,
-                height: 56,
+                width: 52,
+                height: 52,
                 borderRadius: '50%',
-                backgroundColor: `${avatarColor}22`,
-                border: `1.5px solid ${avatarColor}88`,
+                backgroundColor: `${avatarColor}18`,
+                border: `1px solid ${avatarColor}66`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: 20,
-                fontWeight: 700,
+                fontSize: 19,
+                fontWeight: 600,
                 color: avatarColor,
               }}
             >
@@ -129,55 +136,28 @@ export const SocialPost: React.FC<SocialPostProps> = ({
             </div>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 23, fontWeight: 700, letterSpacing: '-0.01em' }}>
-                {authorName}
-              </span>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: 20,
-                  height: 20,
-                  borderRadius: '50%',
-                  backgroundColor: COLORS.accentBlue,
-                  color: '#020617',
-                  fontSize: 13,
-                  fontWeight: 800,
-                }}
-              >
-                ✓
-              </span>
-            </div>
-            <span style={{ fontSize: 18, color: cardMuted, fontFamily: FONTS.mono }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <span style={{ fontSize: 22, fontWeight: 600, letterSpacing: '-0.01em' }}>
+              {authorName}
+            </span>
+            <span style={{ fontSize: 17, color: cardMuted }}>
               {handle.startsWith('@') ? handle : `@${handle}`}
-              {timestamp ? ` · ${timestamp}` : ''}
             </span>
           </div>
         </div>
 
-        <div
-          style={{
-            fontSize: 16,
-            fontWeight: 700,
-            color: cardMuted,
-            border: `1px solid ${cardBorder}`,
-            borderRadius: 8,
-            padding: '4px 10px',
-            letterSpacing: '0.04em',
-          }}
-        >
-          {platform}
-        </div>
+        {(timestamp || platform) && (
+          <div style={{ fontSize: 17, color: cardMuted, whiteSpace: 'nowrap' }}>
+            {timestamp ?? platform}
+          </div>
+        )}
       </div>
 
       {/* Body text */}
       <div
         style={{
           fontSize: 26,
-          lineHeight: 1.52,
+          lineHeight: 1.55,
           letterSpacing: '-0.01em',
           color: cardText,
           whiteSpace: 'pre-wrap',
@@ -186,14 +166,13 @@ export const SocialPost: React.FC<SocialPostProps> = ({
         {content}
       </div>
 
-      {/* Optional attached image or custom visual */}
+      {/* Optional attached image or custom visual (no nested card border) */}
       {(imageSrc || media) && (
         <div
           style={{
-            marginTop: 22,
-            borderRadius: 14,
+            marginTop: 28,
+            borderRadius: 8,
             overflow: 'hidden',
-            border: `1px solid ${cardBorder}`,
           }}
         >
           {imageSrc ? (
@@ -207,23 +186,21 @@ export const SocialPost: React.FC<SocialPostProps> = ({
         </div>
       )}
 
-      {/* Optional subtle footer stats */}
+      {/* Optional footer stats separated by whitespace, without icons or divider line */}
       {stats && (
         <div
           style={{
-            marginTop: 22,
-            paddingTop: 16,
-            borderTop: `1px solid ${cardBorder}`,
+            marginTop: 28,
             display: 'flex',
-            gap: 36,
+            gap: 32,
             fontSize: 17,
             color: cardMuted,
-            fontFamily: FONTS.mono,
+            fontVariantNumeric: 'tabular-nums',
           }}
         >
-          {stats.replies && <span>💬 {stats.replies}</span>}
-          {stats.reposts && <span>↻ {stats.reposts}</span>}
-          {stats.likes && <span>♥ {stats.likes}</span>}
+          {stats.replies && <span>{stats.replies} replies</span>}
+          {stats.reposts && <span>{stats.reposts} reposts</span>}
+          {stats.likes && <span>{stats.likes} likes</span>}
         </div>
       )}
     </div>

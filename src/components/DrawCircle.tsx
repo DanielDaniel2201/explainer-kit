@@ -81,7 +81,6 @@ export const DrawCircle: React.FC<DrawCircleProps> = ({
           height: '100%',
           overflow: 'visible',
           transform: `rotate(${rotationDeg}deg)`,
-          filter: `drop-shadow(0 0 8px ${color}55)`,
         }}
       >
         <path
@@ -108,11 +107,9 @@ export const DrawCircle: React.FC<DrawCircleProps> = ({
             fontSize: 18,
             fontWeight: 600,
             color: COLORS.textPrimary,
-            backgroundColor: 'rgba(11, 13, 18, 0.92)',
-            border: `1.5px solid ${color}`,
-            padding: '5px 12px',
-            borderRadius: 999,
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.55)',
+            backgroundColor: 'rgba(0, 0, 0, 0.78)',
+            padding: '4px 10px',
+            borderRadius: 4,
           }}
         >
           {label}

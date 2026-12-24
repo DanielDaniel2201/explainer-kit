@@ -66,7 +66,6 @@ const SingleHighlightOverlay: React.FC<{
             borderRadius: underlineThickness / 2,
             transformOrigin: 'left center',
             transform: `scaleX(${progress})`,
-            boxShadow: `0 0 12px ${color}66`,
           }}
         />
       </div>

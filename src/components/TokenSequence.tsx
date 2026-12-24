@@ -93,33 +93,33 @@ const ROLE_STYLES: Record<
   { border: string; bg: string; text: string; badge: string }
 > = {
   normal: {
-    border: 'rgba(255, 255, 255, 0.2)',
-    bg: '#11141C',
+    border: 'rgba(255, 255, 255, 0.16)',
+    bg: COLORS.surface,
     text: COLORS.textPrimary,
     badge: COLORS.textSecondary,
   },
   repeat: {
     border: COLORS.highlightAmber,
-    bg: 'rgba(245, 158, 11, 0.16)',
-    text: '#FEF3C7',
+    bg: 'rgba(200, 164, 100, 0.12)',
+    text: COLORS.textPrimary,
     badge: COLORS.highlightAmber,
   },
   query: {
     border: COLORS.accentBlue,
-    bg: 'rgba(56, 189, 248, 0.18)',
-    text: '#E0F2FE',
+    bg: 'rgba(122, 166, 194, 0.14)',
+    text: COLORS.textPrimary,
     badge: COLORS.accentBlue,
   },
   target: {
     border: COLORS.accentEmerald,
-    bg: 'rgba(52, 211, 153, 0.18)',
-    text: '#D1FAE5',
+    bg: 'rgba(115, 166, 147, 0.14)',
+    text: COLORS.textPrimary,
     badge: COLORS.accentEmerald,
   },
   predicted: {
     border: COLORS.accentEmerald,
-    bg: 'rgba(52, 211, 153, 0.22)',
-    text: '#ECFDF5',
+    bg: 'rgba(115, 166, 147, 0.18)',
+    text: COLORS.textPrimary,
     badge: COLORS.accentEmerald,
   },
   ellipsis: {
@@ -187,9 +187,9 @@ export const TokenSequence: React.FC<TokenSequenceProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontFamily: FONTS.mono,
-                fontSize: 40,
-                letterSpacing: '0.12em',
+                fontFamily: FONTS.sans,
+                fontSize: 36,
+                letterSpacing: '0.1em',
                 color: COLORS.textMuted,
                 opacity: enterProgress,
               }}
@@ -225,25 +225,19 @@ export const TokenSequence: React.FC<TokenSequenceProps> = ({
               width: slot.width,
               height: slot.height,
               opacity: enterProgress,
-              transform: `translateY(${interpolate(enterProgress, [0, 1], [16, 0])}px) scale(${
-                isPredicted ? interpolate(emphasisProgress, [0, 0.5, 1], [1, 1.07, 1.02]) : 1
-              })`,
+              transform: `translateY(${interpolate(enterProgress, [0, 1], [14, 0])}px)`,
             }}
           >
-            {/* Token tile */}
+            {/* Token box */}
             <div
               style={{
                 width: '100%',
                 height: '100%',
-                borderRadius: 16,
+                borderRadius: 10,
                 backgroundColor: emphasisProgress > 0.15 ? activeStyle.bg : baseStyle.bg,
-                border: `${emphasisProgress > 0.15 ? 2.5 : 1.5}px ${
+                border: `${emphasisProgress > 0.15 ? 2 : 1}px ${
                   isPredicted && !showPredictedValue ? 'dashed' : 'solid'
                 } ${emphasisProgress > 0.15 ? activeStyle.border : baseStyle.border}`,
-                boxShadow:
-                  emphasisProgress > 0.2
-                    ? `0 0 ${Math.round(28 * emphasisProgress)}px ${activeStyle.border}44`
-                    : '0 8px 24px rgba(0, 0, 0, 0.45)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -253,61 +247,58 @@ export const TokenSequence: React.FC<TokenSequenceProps> = ({
             >
               <span
                 style={{
-                  fontFamily: FONTS.mono,
-                  fontSize: token.text.length > 5 ? 24 : 32,
-                  fontWeight: 700,
+                  fontFamily: FONTS.sans,
+                  fontSize: token.text.length > 5 ? 25 : 31,
+                  fontWeight: 600,
                   color: emphasisProgress > 0.15 ? activeStyle.text : baseStyle.text,
-                  letterSpacing: '-0.02em',
+                  letterSpacing: '-0.015em',
                 }}
               >
                 {showPredictedValue ? token.text : '?'}
               </span>
-
-              {token.score && emphasisProgress > 0.2 && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: -15,
-                    right: -10,
-                    fontFamily: FONTS.mono,
-                    fontSize: 15,
-                    fontWeight: 700,
-                    color: '#020617',
-                    backgroundColor: activeStyle.badge,
-                    padding: '3px 9px',
-                    borderRadius: 999,
-                    opacity: emphasisProgress,
-                  }}
-                >
-                  {token.score}
-                </span>
-              )}
             </div>
 
-            {/* Position index & sublabel */}
-            <div
-              style={{
-                marginTop: 14,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 4,
-              }}
-            >
-              {token.sublabel && (
-                <span
-                  style={{
-                    fontFamily: FONTS.sans,
-                    fontSize: 18,
-                    fontWeight: 600,
-                    color: emphasisProgress > 0.2 ? activeStyle.badge : COLORS.textSecondary,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {token.sublabel}
-                </span>
-              )}
-            </div>
+            {/* Sublabel & probability placed cleanly below token (never colliding with overhead arrows) */}
+            {(token.sublabel || (token.score && emphasisProgress > 0.2)) && (
+              <div
+                style={{
+                  marginTop: 14,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 4,
+                }}
+              >
+                {token.sublabel && (
+                  <span
+                    style={{
+                      fontFamily: FONTS.sans,
+                      fontSize: 17,
+                      fontWeight: 500,
+                      color: emphasisProgress > 0.2 ? activeStyle.badge : COLORS.textSecondary,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {token.sublabel}
+                  </span>
+                )}
+                {token.score && emphasisProgress > 0.2 && (
+                  <span
+                    style={{
+                      fontFamily: FONTS.sans,
+                      fontSize: 16,
+                      fontWeight: 600,
+                      fontVariantNumeric: 'tabular-nums',
+                      color: activeStyle.badge,
+                      opacity: emphasisProgress,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {token.score}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         );
       })}

@@ -6,11 +6,11 @@ export const VIDEO_CONFIG = {
 
 export const COLORS = {
   canvas: '#000000',
-  surface: '#0B0D12',
-  surfaceElevated: '#131722',
-  border: 'rgba(255, 255, 255, 0.14)',
-  borderSubtle: 'rgba(255, 255, 255, 0.08)',
-  textPrimary: '#F8FAFC',
+  surface: '#0A0B0E',
+  surfaceElevated: '#111318',
+  border: 'rgba(255, 255, 255, 0.12)',
+  borderSubtle: 'rgba(255, 255, 255, 0.07)',
+  textPrimary: '#F4F4F5',
   textSecondary: '#A1A1AA',
   textMuted: '#71717A',
 
@@ -19,13 +19,13 @@ export const COLORS = {
   paperInk: '#111827',
   paperMuted: '#4B5563',
 
-  // Restrained accent palette
-  highlightYellow: '#FDE047',
-  highlightAmber: '#F59E0B',
-  accentBlue: '#38BDF8',
-  accentIndigo: '#818CF8',
-  accentEmerald: '#34D399',
-  accentRose: '#FB7185',
+  // Low-saturation restrained accent palette
+  highlightYellow: '#E8D27C',
+  highlightAmber: '#C8A464',
+  accentBlue: '#7AA6C2',
+  accentIndigo: '#8E96B8',
+  accentEmerald: '#73A693',
+  accentRose: '#C27A82',
 } as const;
 
 export const FONTS = {
@@ -35,9 +35,9 @@ export const FONTS = {
 } as const;
 
 export const SHADOWS = {
-  paper: '0 28px 80px rgba(0, 0, 0, 0.72), 0 4px 18px rgba(0, 0, 0, 0.45)',
-  elevated: '0 32px 96px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12)',
-  card: '0 20px 56px rgba(0, 0, 0, 0.65)',
+  paper: '0 24px 64px rgba(0, 0, 0, 0.6)',
+  elevated: '0 20px 56px rgba(0, 0, 0, 0.65)',
+  card: 'none',
 } as const;
 
 export const TIMING = {
